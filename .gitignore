@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# Hermes session state (plans live in .hermes/plans/)
+.hermes/

@@ -1,0 +1,13 @@
+{
+  "name": "faiz-public-services",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Faiz Public Service: static site and legal document set",
+  "scripts": {
+    "audit": "node scripts/audit.mjs",
+    "test": "node --test test/",
+    "serve": "node scripts/serve.mjs",
+    "scaffold": "node scripts/scaffold.mjs"
+  }
+}
