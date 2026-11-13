@@ -1,0 +1,241 @@
+/* Faiz Public Service — single editorial sheet. Light only. */
+:root {
+  color-scheme: light;
+  --paper: #f6f4ee;
+  --ink: #16181c;
+  --ink-soft: #4a4e57;
+  --stamp: #8c2f1e;
+  --rule: #cfc9ba;
+  --mark: #ebe6d8;
+  --measure: 34rem;
+  --wrap: 30rem;
+  --strip-wrap: 44rem;
+  --gutter: 1.5rem;
+  --step-0: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Noto Serif", serif;
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main { flex: 1 0 auto; }
+.colophon { flex: 0 0 auto; }
+
+a { color: var(--stamp); text-decoration-color: var(--stamp); }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+
+.status-strip {
+  padding-block: 0.5rem;
+  background: var(--mark);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead, main, .colophon {
+  width: min(calc(var(--wrap) + 4rem), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+/* The status strip is chrome, not prose: it gets its own wider measure so its three
+   facts hold one line at 768 and up. Tied to --wrap it broke to two lines at 1280,
+   which was measured, not guessed. */
+.status-strip__inner {
+  width: min(calc(var(--strip-wrap) + 4rem), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.status-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-strip__inner > span {
+  white-space: nowrap;
+  padding-inline: 0.85rem;
+  border-left: 1px solid var(--rule);
+}
+
+.status-strip__inner > span:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.masthead { padding-block: 1.75rem 0; border-bottom: 2px solid var(--ink); }
+
+.wordmark { margin: 0 0 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+.wordmark .name { font-size: 1.5rem; letter-spacing: -0.01em; }
+.wordmark .sub {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  padding-bottom: 1.35rem;
+}
+/* Seven items must hold one line at desktop. Two separate problems, both measured:
+   (a) the labels wrapped *inside* their anchors, giving a 5 + 2 look, so the anchor
+       needs `white-space: nowrap`;
+   (b) at 0.75rem the row needed 592px of a 544px column. At 0.7rem with a 0.5rem gap it
+       needs 533px and fits with 11px to spare. Below 60rem it may wrap normally. */
+@media (min-width: 60rem) {
+  .page-nav { flex-wrap: nowrap; column-gap: 0.5rem; }
+  .page-nav a { font-size: 0.7rem; }
+}
+.page-nav a {
+  color: var(--ink-soft);
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  padding-block: 0.15rem;
+  white-space: nowrap;
+}
+.page-nav a[aria-current="page"] {
+  color: var(--stamp);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+main { padding-block: 2.5rem 4rem; }
+main > * { max-width: var(--measure); }
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  max-width: var(--measure);
+  text-wrap: balance;
+}
+.lede { font-size: 1.125rem; color: var(--ink-soft); }
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+h2 .clause-id {
+  display: block;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--stamp);
+  margin-bottom: 0.35rem;
+}
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+
+.doc-index {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.doc-index li { border-bottom: 1px solid var(--rule); }
+.doc-index a {
+  display: grid;
+  grid-template-columns: 4rem 1fr 1.25rem;
+  gap: 0 1rem;
+  padding: 0.95rem 0 0.8rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.doc-index a:hover .doc-title { text-decoration: underline; text-decoration-color: var(--stamp); }
+.doc-id {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  padding-top: 0.1rem;
+}
+.doc-title { display: block; }
+.doc-note { display: block; color: var(--ink-soft); font-size: 0.95rem; }
+.doc-index a::after {
+  content: "\2192";
+  color: var(--stamp);
+  opacity: 0;
+  transition: opacity 120ms ease, transform 120ms ease;
+  align-self: center;
+}
+.doc-index a:hover::after,
+.doc-index a:focus-visible::after { opacity: 1; transform: translateX(3px); }
+
+.index-kicker {
+  max-width: none;
+  margin: 2.25rem 0 0.6rem;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.disclaimer {
+  border-left: 3px solid var(--stamp);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--ink);
+}
+.disclaimer strong { color: var(--stamp); }
+.cite { white-space: nowrap; }
+
+.colophon {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.25rem 2.5rem;
+  display: grid;
+  gap: 0.35rem;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-index a::after { transition: none; }
+  .doc-index a:hover::after,
+  .doc-index a:focus-visible::after { transform: none; }
+}
+
+@media (max-width: 40rem) {
+  .wordmark .name { font-size: 1.25rem; }
+}
+
+@media (max-width: 34rem) {
+  .status-strip__inner { flex-direction: column; gap: 0.2rem; }
+  .status-strip__inner > span { padding-inline: 0; border-left: 0; }
+  .page-nav a { font-size: 0.8rem; padding-block: 0.6rem; }
+}
+
+@media print {
+  .status-strip { border-bottom: 1px solid #000; }
+  .page-nav, .doc-index a::after { display: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.7em; }
+  body { background: #fff; color: #000; }
+  h2 { break-after: avoid; }
+}
