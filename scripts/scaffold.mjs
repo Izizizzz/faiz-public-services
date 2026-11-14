@@ -29,8 +29,8 @@ const page = ({ slug, title, description, body }) => `<!doctype html>
 <meta property="og:type" content="article">
 <meta property="og:url" content="${SITE_ORIGIN}/${slug}">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg">
 </head>
 <body>
 <div class="status-strip" data-role="entity-status" role="note">

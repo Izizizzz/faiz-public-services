@@ -80,6 +80,31 @@ test('R3 fires on Yayasan outside the disclaimer, not inside it', () => {
   assert.ok(!rulesOf(audit(inside)).has('R3'));
 });
 
+test('R6 catches a missing stylesheet whether the path is relative or absolute', () => {
+  // The site was authored with href="/styles.css", which resolves to file:///styles.css when
+  // the page is opened from disk: the CSS silently failed to load and the audit passed,
+  // because the asset check only matched root-absolute paths. Guard both forms.
+  for (const href of ['styles.css', '/styles.css']) {
+    const f = fixture({
+      'index.html': `<html lang="id"><head><link rel="stylesheet" href="${href}"></head><body><h1>x</h1></body></html>`,
+    });
+    const msgs = audit(f).findings.filter((x) => x.rule === 'R6').map((x) => x.message);
+    assert.ok(
+      msgs.some((m) => m.includes('aset lokal hilang') && m.includes('styles.css')),
+      `missing asset not reported for href="${href}"`
+    );
+  }
+});
+
+test('R6 stays quiet when the asset exists', () => {
+  const f = fixture({
+    'index.html': '<html lang="id"><head><link rel="stylesheet" href="styles.css"></head><body><h1>x</h1></body></html>',
+  });
+  fs.writeFileSync(path.join(f.siteDir, 'styles.css'), 'body{}');
+  const msgs = audit(f).findings.filter((x) => x.rule === 'R6' && x.message.includes('aset lokal'));
+  assert.equal(msgs.length, 0);
+});
+
 test('R8 fires on a changed token', () => {
   const f = fixture({ 'index.html': '<html lang="id"><h1>x</h1></html>' });
   fs.writeFileSync(

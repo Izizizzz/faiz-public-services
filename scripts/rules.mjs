@@ -177,9 +177,16 @@ export function audit({ siteDir, docsDir }) {
       const target = path.join(siteDir, resolveInternal(href));
       if (!fs.existsSync(target)) add('R6', `${where}: tautan mati "${href}" -> ${path.basename(target)}`);
     }
-    for (const m of html.matchAll(/<(?:link|script)\b[^>]*(?:href|src)="(\/[^"]*)"/g)) {
-      const asset = path.join(siteDir, m[1].replace(/^\//, ''));
-      if (!fs.existsSync(asset)) add('R6', `${where}: aset lokal hilang "${m[1]}"`);
+    // R6b — local assets resolve. Accepts both `styles.css` and `/styles.css`: the site is
+    // authored with relative paths so a page opened from disk (file://) still styles, and a
+    // root-absolute path here would resolve to file:///styles.css and silently load nothing.
+    // Matching only `/(...)` here was a real gap — the check went blind the moment a page
+    // switched to a relative path.
+    for (const m of html.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)="([^"#][^"]*)"/g)) {
+      const ref = m[1];
+      if (/^(https?:|data:|\/\/)/.test(ref)) continue;
+      const asset = path.join(siteDir, ref.replace(/^\//, ''));
+      if (!fs.existsSync(asset)) add('R6', `${where}: aset lokal hilang "${ref}"`);
     }
 
     // R4b — required facts are present on the pages that must state them.
